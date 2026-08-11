@@ -102,7 +102,7 @@ export const siteContent: SiteContent = {
   ],
   links: {
     contact: 'https://wa.link/btjeel',
-    email: 'mailto:fuyuanlum@gmail.com',
+    email: 'mailto:yuanyuanitsolution@gmail.com',
     portfolio: 'https://yuan-yuan-vision-lab.vercel.app/',
   },
 }

@@ -43,7 +43,7 @@ describe('site routes', () => {
     ).toHaveAttribute('href', 'https://wa.link/btjeel')
     expect(
       within(main).getByRole('link', { name: /Email Tech Pilot AI/i }),
-    ).toHaveAttribute('href', 'mailto:fuyuanlum@gmail.com')
+    ).toHaveAttribute('href', 'mailto:yuanyuanitsolution@gmail.com')
     expect(
       screen.getByRole('link', { name: /View portfolio/i }),
     ).toHaveAttribute(
