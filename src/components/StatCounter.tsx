@@ -48,9 +48,10 @@ export function StatCounter({ label, target }: StatCounterProps) {
   }, [target])
 
   return (
-    <article className="stat" ref={elementRef} role="status" aria-label={label}>
-      <strong className="stat-value">{value}</strong>
-      <span className="stat-label">{label}</span>
+    <article className="stat" ref={elementRef}>
+      <span className="sr-only">{target} {label}</span>
+      <strong className="stat-value" aria-hidden="true">{value}</strong>
+      <span className="stat-label" aria-hidden="true">{label}</span>
     </article>
   )
 }

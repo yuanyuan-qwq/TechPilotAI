@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { ExternalLink } from '../components/ExternalLink'
 import { ServiceIcon } from '../components/ServiceIcon'
 import { StatCounter } from '../components/StatCounter'
@@ -71,9 +72,9 @@ export function HomePage() {
             </article>
           ))}
         </div>
-        <a className="text-link" href="/services">
+        <Link className="text-link" to="/services">
           Explore all services <ArrowRight aria-hidden="true" size={17} />
-        </a>
+        </Link>
       </section>
 
       <section className="process-section" id="process" aria-labelledby="process-title">

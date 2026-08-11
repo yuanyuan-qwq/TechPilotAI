@@ -68,31 +68,45 @@ describe('StatCounter', () => {
 
   it('counts to its target only after its first viewport entry', () => {
     render(<StatCounter label="Completed Projects" target={10} />)
-    const counter = screen.getByRole('status', { name: 'Completed Projects' })
+    const stableMetric = screen.getByText('10 Completed Projects')
+    const counter = stableMetric.closest('article')
 
-    expect(within(counter).getByText('0')).toBeInTheDocument()
+    expect(counter).not.toBeNull()
+    expect(stableMetric).not.toHaveAttribute('aria-hidden')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
 
-    enterViewport(counter)
+    expect(within(counter!).getByText('0')).toHaveAttribute('aria-hidden', 'true')
+
+    enterViewport(counter!)
     act(() => vi.runAllTimers())
 
-    expect(within(counter).getByText('10')).toBeInTheDocument()
+    expect(within(counter!).getByText('10', { selector: '.stat-value' })).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    )
     expect(disconnect).toHaveBeenCalledTimes(1)
 
-    enterViewport(counter)
+    enterViewport(counter!)
     act(() => vi.runAllTimers())
-    expect(within(counter).getByText('10')).toBeInTheDocument()
+    expect(
+      within(counter!).getByText('10', { selector: '.stat-value' }),
+    ).toBeInTheDocument()
   })
 
   it('shows the final value immediately in reduced-motion mode', () => {
     setReducedMotion(true)
     render(<StatCounter label="Collaborative Projects" target={3} />)
-    const counter = screen.getByRole('status', {
-      name: 'Collaborative Projects',
-    })
+    const stableMetric = screen.getByText('3 Collaborative Projects')
+    const counter = stableMetric.closest('article')
 
-    enterViewport(counter)
+    expect(counter).not.toBeNull()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    enterViewport(counter!)
 
-    expect(within(counter).getByText('3')).toBeInTheDocument()
+    expect(within(counter!).getByText('3', { selector: '.stat-value' })).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    )
     expect(disconnect).toHaveBeenCalledTimes(1)
     expect(vi.getTimerCount()).toBe(0)
   })

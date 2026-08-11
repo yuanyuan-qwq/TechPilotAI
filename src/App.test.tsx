@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 const serviceNames = [
@@ -104,5 +104,35 @@ describe('site routes', () => {
     expect(
       screen.getByRole('link', { name: 'RedNote (opens in a new tab)' }),
     ).toHaveAttribute('href', 'http://xhslink.com/m/5KJdHunDzcu')
+  })
+
+  it('resets scroll and focuses the new main landmark only after route navigation', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    renderRoute('/')
+
+    expect(scrollTo).not.toHaveBeenCalled()
+    expect(screen.getByRole('main')).not.toHaveFocus()
+
+    fireEvent.click(
+      within(screen.getByRole('contentinfo')).getByRole('link', {
+        name: 'Services',
+      }),
+    )
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'Technical capability, shaped around the work.',
+    })
+    await waitFor(() => {
+      expect(scrollTo).toHaveBeenCalledWith({
+        top: 0,
+        left: 0,
+        behavior: 'auto',
+      })
+      expect(screen.getByRole('main')).toHaveFocus()
+    })
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1')
+
+    scrollTo.mockRestore()
   })
 })
