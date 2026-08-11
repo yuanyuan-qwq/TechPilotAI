@@ -79,4 +79,30 @@ describe('site routes', () => {
       screen.getByRole('link', { name: /Start a WhatsApp conversation/i }),
     ).toHaveAttribute('href', 'https://wa.link/btjeel')
   })
+
+  it('renders every required footer social destination', () => {
+    renderRoute('/')
+
+    expect(
+      screen.getByRole('link', { name: 'GitHub (opens in a new tab)' }),
+    ).toHaveAttribute('href', 'https://github.com/yuanyuan-qwq')
+    expect(
+      screen.getByRole('link', { name: 'LinkedIn (opens in a new tab)' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/lum-fu-yuan-328578170/',
+    )
+    expect(
+      screen.getByRole('link', { name: 'Facebook (opens in a new tab)' }),
+    ).toHaveAttribute('href', 'https://www.facebook.com/share/1L5JDAyPru/')
+    expect(
+      screen.getByRole('link', { name: 'Instagram (opens in a new tab)' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/techpilotai?igsh=Z3hmNGVjcXRmdHd6&utm_source=ig_contact_invite',
+    )
+    expect(
+      screen.getByRole('link', { name: 'RedNote (opens in a new tab)' }),
+    ).toHaveAttribute('href', 'http://xhslink.com/m/5KJdHunDzcu')
+  })
 })

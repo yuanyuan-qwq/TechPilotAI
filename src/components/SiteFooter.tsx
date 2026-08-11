@@ -35,6 +35,15 @@ export function SiteFooter() {
           >
             Email
           </ExternalLink>
+          {siteContent.links.socials.map((social) => (
+            <ExternalLink
+              href={social.url}
+              aria-label={`${social.label} (opens in a new tab)`}
+              key={social.label}
+            >
+              {social.label} <ArrowUpRight aria-hidden="true" size={13} />
+            </ExternalLink>
+          ))}
         </nav>
       </div>
       <div className="footer-base">

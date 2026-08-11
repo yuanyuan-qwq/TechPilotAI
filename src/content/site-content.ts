@@ -23,6 +23,10 @@ type SiteContent = {
     contact: string
     email: string
     portfolio: string
+    socials: readonly {
+      label: string
+      url: string
+    }[]
   }
 }
 
@@ -104,5 +108,18 @@ export const siteContent: SiteContent = {
     contact: 'https://wa.link/btjeel',
     email: 'mailto:yuanyuanitsolution@gmail.com',
     portfolio: 'https://yuan-yuan-vision-lab.vercel.app/',
+    socials: [
+      { label: 'GitHub', url: 'https://github.com/yuanyuan-qwq' },
+      {
+        label: 'LinkedIn',
+        url: 'https://www.linkedin.com/in/lum-fu-yuan-328578170/',
+      },
+      { label: 'Facebook', url: 'https://www.facebook.com/share/1L5JDAyPru/' },
+      {
+        label: 'Instagram',
+        url: 'https://www.instagram.com/techpilotai?igsh=Z3hmNGVjcXRmdHd6&utm_source=ig_contact_invite',
+      },
+      { label: 'RedNote', url: 'http://xhslink.com/m/5KJdHunDzcu' },
+    ],
   },
 }
