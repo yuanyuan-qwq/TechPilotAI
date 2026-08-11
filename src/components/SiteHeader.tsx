@@ -1,9 +1,13 @@
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { siteContent } from '../content/site-content'
 import { ExternalLink } from './ExternalLink'
 
 export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <header className="site-header">
       <div className="nav-shell">
@@ -40,6 +44,52 @@ export function SiteHeader() {
           Let&apos;s build
           <ArrowUpRight aria-hidden="true" size={16} />
         </ExternalLink>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-controls="mobile-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? (
+            <X aria-hidden="true" size={21} />
+          ) : (
+            <Menu aria-hidden="true" size={21} />
+          )}
+        </button>
+        {menuOpen && (
+          <nav
+            className="mobile-menu"
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+          >
+            <Link to="/" onClick={closeMenu}>
+              Home
+            </Link>
+            <Link to="/services" onClick={closeMenu}>
+              Services
+            </Link>
+            <a href="/#process" onClick={closeMenu}>
+              Process
+            </a>
+            <ExternalLink
+              href={siteContent.links.portfolio}
+              aria-label="Portfolio (opens in a new tab)"
+              onClick={closeMenu}
+            >
+              Portfolio <ArrowUpRight aria-hidden="true" size={15} />
+            </ExternalLink>
+            <ExternalLink
+              className="mobile-menu-cta"
+              href={siteContent.links.contact}
+              aria-label="Start a project on WhatsApp (opens in a new tab)"
+              onClick={closeMenu}
+            >
+              Start a project <ArrowUpRight aria-hidden="true" size={16} />
+            </ExternalLink>
+          </nav>
+        )}
       </div>
     </header>
   )
