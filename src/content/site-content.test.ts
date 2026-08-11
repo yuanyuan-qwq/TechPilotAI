@@ -10,6 +10,7 @@ describe('site content contract', () => {
     ])
     expect(siteContent.links).toEqual({
       contact: 'https://wa.link/btjeel',
+      email: 'mailto:fuyuanlum@gmail.com',
       portfolio: 'https://yuan-yuan-vision-lab.vercel.app/',
     })
   })
