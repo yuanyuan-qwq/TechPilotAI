@@ -1,92 +1,61 @@
 import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { siteContent } from '../content/site-content'
+import { getSiteContent } from '../content/site-content'
+import type { Locale } from '../content/translations'
+import { translations } from '../content/translations'
 import { ExternalLink } from './ExternalLink'
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  locale?: Locale
+  onLocaleChange?: (locale: Locale) => void
+}
+
+export function SiteHeader({
+  locale = 'en',
+  onLocaleChange = () => {},
+}: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const t = translations[locale].header
+  const { links } = getSiteContent(locale)
   const closeMenu = () => setMenuOpen(false)
+  const toggleLocale = () => onLocaleChange(locale === 'en' ? 'zh-CN' : 'en')
 
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <Link className="brand-link" to="/" aria-label="Tech Pilot AI home">
-          <img
-            className="brand-logo"
-            src="/tech-pilot-ai-logo-header.png"
-            alt="Tech Pilot AI"
-            width="240"
-            height="52"
-          />
+        <Link className="brand-link" to="/" aria-label={t.homeAria}>
+          <img className="brand-logo" src="/tech-pilot-ai-logo-header.png" alt="Tech Pilot AI" width="240" height="52" />
         </Link>
-        <nav className="primary-nav" aria-label="Primary navigation">
-          <Link className="nav-optional" to="/">
-            Home
-          </Link>
-          <Link to="/services">Services</Link>
-          <a className="nav-optional" href="/#process">
-            Process
-          </a>
-          <ExternalLink
-            className="nav-optional"
-            href={siteContent.links.portfolio}
-            aria-label="Portfolio (opens in a new tab)"
-          >
-            Portfolio
+        <nav className="primary-nav" aria-label={t.primaryNavigation}>
+          <Link className="nav-optional" to="/">{t.home}</Link>
+          <Link to="/services">{t.services}</Link>
+          <a className="nav-optional" href="/#process">{t.process}</a>
+          <ExternalLink className="nav-optional" href={links.portfolio} aria-label={t.portfolioAria}>
+            {t.portfolio}
           </ExternalLink>
         </nav>
-        <ExternalLink
-          className="button button-header"
-          href={siteContent.links.contact}
-          aria-label="Start a project on WhatsApp (opens in a new tab)"
-        >
-          Let&apos;s build
-          <ArrowUpRight aria-hidden="true" size={16} />
-        </ExternalLink>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-controls="mobile-navigation"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? (
-            <X aria-hidden="true" size={21} />
-          ) : (
-            <Menu aria-hidden="true" size={21} />
-          )}
+        <div className="nav-actions">
+          <button className="language-toggle" type="button" onClick={toggleLocale} aria-label={t.languageToggle}>
+            {t.languageLabel}
+          </button>
+          <ExternalLink className="button button-header" href={links.contact} aria-label={t.startProjectAria}>
+            {t.letsBuild} <ArrowUpRight aria-hidden="true" size={16} />
+          </ExternalLink>
+        </div>
+        <button className="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? t.closeMenu : t.openMenu} onClick={() => setMenuOpen((open) => !open)}>
+          {menuOpen ? <X aria-hidden="true" size={21} /> : <Menu aria-hidden="true" size={21} />}
         </button>
         {menuOpen && (
-          <nav
-            className="mobile-menu"
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-          >
-            <Link to="/" onClick={closeMenu}>
-              Home
-            </Link>
-            <Link to="/services" onClick={closeMenu}>
-              Services
-            </Link>
-            <a href="/#process" onClick={closeMenu}>
-              Process
-            </a>
-            <ExternalLink
-              href={siteContent.links.portfolio}
-              aria-label="Portfolio (opens in a new tab)"
-              onClick={closeMenu}
-            >
-              Portfolio <ArrowUpRight aria-hidden="true" size={15} />
+          <nav className="mobile-menu" id="mobile-navigation" aria-label={t.mobileNavigation}>
+            <Link to="/" onClick={closeMenu}>{t.home}</Link>
+            <Link to="/services" onClick={closeMenu}>{t.services}</Link>
+            <a href="/#process" onClick={closeMenu}>{t.process}</a>
+            <ExternalLink href={links.portfolio} aria-label={t.portfolioAria} onClick={closeMenu}>
+              {t.portfolio} <ArrowUpRight aria-hidden="true" size={15} />
             </ExternalLink>
-            <ExternalLink
-              className="mobile-menu-cta"
-              href={siteContent.links.contact}
-              aria-label="Start a project on WhatsApp (opens in a new tab)"
-              onClick={closeMenu}
-            >
-              Start a project <ArrowUpRight aria-hidden="true" size={16} />
+            <ExternalLink className="mobile-menu-cta" href={links.contact} aria-label={t.startProjectAria} onClick={closeMenu}>
+              {t.startProject} <ArrowUpRight aria-hidden="true" size={16} />
             </ExternalLink>
           </nav>
         )}

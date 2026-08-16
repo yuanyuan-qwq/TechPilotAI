@@ -148,6 +148,33 @@ figure {
   gap: clamp(1.1rem, 2.4vw, 2.35rem);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.65rem;
+}
+
+.language-toggle {
+  min-width: 42px;
+  min-height: 36px;
+  padding: 0.4rem 0.6rem;
+  color: #d9e5f8;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.language-toggle:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
 .primary-nav a {
   color: #d9e5f8;
   font-size: 0.72rem;
@@ -1019,6 +1046,10 @@ figure {
     gap: 1.25rem;
   }
 
+  .nav-actions {
+    justify-self: end;
+  }
+
   .nav-optional:first-child {
     display: none;
   }
@@ -1209,6 +1240,11 @@ figure {
   .nav-shell {
     grid-template-columns: 1fr auto;
     gap: 0.7rem;
+  }
+
+  .language-toggle {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .brand-logo {
